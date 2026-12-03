@@ -372,7 +372,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-12-15",
       "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing",
       "max_output_tokens": 1048576,
       "modelo_id": "gemini-4-argon",
@@ -907,11 +907,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-02T15:00:19Z",
+    "fecha_obtencion": "2026-12-03T15:00:20Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "363e6ef4eb537662f55378656bf1072c9aad231dfabcbb0ba25a0e3abf29cd93"
+    "hash_sha256_contenido_original": "b0ac3c0472824df122ae73b37f0c2d8995fe4bf4e3b059a60710464bc0b11498"
   },
   "total_modelos": 45
 }
