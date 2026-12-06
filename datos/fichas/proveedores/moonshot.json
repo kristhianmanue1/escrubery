@@ -267,11 +267,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-05T15:15:22Z",
+    "fecha_obtencion": "2026-12-06T15:04:23Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "625780bdb267c0f1a3e5bc002d69f12a70372d9b2695e1f2d73de7df7d8ebf32"
+    "hash_sha256_contenido_original": "fa45feda7d4c18e77581dac06b95e0e0b1e0fa5cbe0b044f0bbb85114a043792"
   },
   "total_modelos": 13
 }
