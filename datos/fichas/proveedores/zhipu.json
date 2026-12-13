@@ -324,6 +324,26 @@
       },
       "ventana_contexto_max": 1048576
     },
+    "glm-5.4": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": null,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://docs.z.ai/guides/overview/pricing",
+      "max_output_tokens": 128000,
+      "modelo_id": "glm-5.4",
+      "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": 0.26,
+        "input_por_millon": 1.4,
+        "output_por_millon": 4.4
+      },
+      "ventana_contexto_max": 1000000
+    },
     "glm-5v-turbo": {
       "capacidades": {
         "soporta_batch": null,
@@ -347,11 +367,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-11T15:16:10Z",
+    "fecha_obtencion": "2026-12-13T15:00:18Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "973c3fad9a4d3115a59c00abe4e49da05276fb89e0e8cc93f62a4ff1c27190b1"
+    "hash_sha256_contenido_original": "2f9ea8b298344c6878e44f5c3c9bceaaaeb75762986e44d5957002015864be63"
   },
-  "total_modelos": 17
+  "total_modelos": 18
 }

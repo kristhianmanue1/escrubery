@@ -12,7 +12,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 393216,
       "modelo_id": "deepseek-v4-flash",
@@ -292,7 +292,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-flash",
@@ -312,7 +312,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-flash-2025-07-28",
@@ -332,7 +332,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 8192,
       "modelo_id": "qwen-max",
@@ -352,7 +352,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-plus",
@@ -372,7 +372,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 8192,
       "modelo_id": "qwen-plus-2025-01-25",
@@ -392,7 +392,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen-plus-2025-04-28",
@@ -412,7 +412,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen-plus-2025-07-14",
@@ -432,7 +432,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-plus-2025-07-28",
@@ -452,7 +452,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-plus-2025-09-11",
@@ -472,7 +472,7 @@
         "soporta_tool_use": null,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-plus-2025-12-01",
@@ -492,7 +492,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 32768,
       "modelo_id": "qwen-plus-latest",
@@ -512,7 +512,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen-turbo",
@@ -532,7 +532,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-05-13",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 8192,
       "modelo_id": "qwen-turbo-2024-11-01",
@@ -552,7 +552,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-05-13",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen-turbo-2025-04-28",
@@ -572,7 +572,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-05-13",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen-turbo-latest",
@@ -592,7 +592,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 16384,
       "modelo_id": "qwen3-30b-a3b",
@@ -612,7 +612,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-coder-flash",
@@ -632,7 +632,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-coder-flash-2025-07-28",
@@ -652,7 +652,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-coder-plus",
@@ -672,7 +672,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-coder-plus-2025-07-22",
@@ -692,7 +692,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-max",
@@ -712,7 +712,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-max-2026-01-23",
@@ -732,7 +732,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-max-preview",
@@ -752,7 +752,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-next-80b-a3b-instruct",
@@ -772,7 +772,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3-next-80b-a3b-thinking",
@@ -792,7 +792,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen3-vl-235b-a22b-instruct",
@@ -812,7 +812,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen3-vl-235b-a22b-thinking",
@@ -832,7 +832,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen3-vl-32b-instruct",
@@ -852,7 +852,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen3-vl-32b-thinking",
@@ -872,7 +872,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 32768,
       "modelo_id": "qwen3-vl-plus",
@@ -892,7 +892,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3.5-flash",
@@ -912,7 +912,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-03-01",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3.5-flash-2026-02-23",
@@ -932,7 +932,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-01-19",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3.5-plus",
@@ -952,7 +952,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-01-19",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3.5-plus-2026-02-15",
@@ -972,7 +972,7 @@
         "soporta_tool_use": true,
         "soporta_vision": true
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2027-01-19",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "max_output_tokens": 65536,
       "modelo_id": "qwen3.5-plus-2026-04-20",
@@ -1292,7 +1292,7 @@
         "soporta_tool_use": true,
         "soporta_vision": null
       },
-      "fecha_deprecacion": null,
+      "fecha_deprecacion": "2026-10-10",
       "fuente_precio": "https://www.alibabacloud.com/help/en/model-studio/models",
       "max_output_tokens": 8192,
       "modelo_id": "qwq-plus",
@@ -1307,11 +1307,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-11T15:16:10Z",
+    "fecha_obtencion": "2026-12-13T15:00:18Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "973c3fad9a4d3115a59c00abe4e49da05276fb89e0e8cc93f62a4ff1c27190b1"
+    "hash_sha256_contenido_original": "2f9ea8b298344c6878e44f5c3c9bceaaaeb75762986e44d5957002015864be63"
   },
   "total_modelos": 65
 }
