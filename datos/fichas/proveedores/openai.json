@@ -1944,6 +1944,26 @@
       },
       "ventana_contexto_max": 922000
     },
+    "gpt-6-luna-healthcare": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": true,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://api.openai.com/v1/models",
+      "max_output_tokens": 128000,
+      "modelo_id": "gpt-6-luna-healthcare",
+      "modo": "responses",
+      "precios": {
+        "cache_lectura_por_millon": 0.01,
+        "input_por_millon": 0.1,
+        "output_por_millon": 0.5
+      },
+      "ventana_contexto_max": 922000
+    },
     "gpt-6-rosalind": {
       "capacidades": {
         "soporta_batch": null,
@@ -2037,6 +2057,26 @@
       "max_output_tokens": 128000,
       "modelo_id": "gpt-6.1-terra",
       "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": 0.05,
+        "input_por_millon": 1.0,
+        "output_por_millon": 5.0
+      },
+      "ventana_contexto_max": 922000
+    },
+    "gpt-6.1-terra-healthcare": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": true,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://api.openai.com/v1/models",
+      "max_output_tokens": 128000,
+      "modelo_id": "gpt-6.1-terra-healthcare",
+      "modo": "responses",
       "precios": {
         "cache_lectura_por_millon": 0.05,
         "input_por_millon": 1.0,
@@ -2157,6 +2197,26 @@
       "max_output_tokens": 128000,
       "modelo_id": "gpt-6.3-astra",
       "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": 0.4,
+        "input_por_millon": 8.0,
+        "output_por_millon": 40.0
+      },
+      "ventana_contexto_max": 922000
+    },
+    "gpt-6.3-astra-healthcare": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": true,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://api.openai.com/v1/models",
+      "max_output_tokens": 128000,
+      "modelo_id": "gpt-6.3-astra-healthcare",
+      "modo": "responses",
       "precios": {
         "cache_lectura_por_millon": 0.4,
         "input_por_millon": 8.0,
@@ -2687,11 +2747,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-15T15:00:19Z",
+    "fecha_obtencion": "2026-12-16T15:00:18Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "4e97ee08c25457c66d7215e053ca22183bdf20d9a04f8fbe11b226043cf3bb28"
+    "hash_sha256_contenido_original": "2551c3da2a994582ff0b81acd65f9eaeed47e7c0f239a1e134a08af25d2c3633"
   },
-  "total_modelos": 134
+  "total_modelos": 137
 }

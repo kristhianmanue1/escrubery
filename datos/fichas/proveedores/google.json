@@ -884,6 +884,26 @@
       },
       "ventana_contexto_max": 131072
     },
+    "lyria-4": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": false,
+        "soporta_computer_use": null,
+        "soporta_tool_use": false,
+        "soporta_vision": false
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing",
+      "max_output_tokens": 65536,
+      "modelo_id": "lyria-4",
+      "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": null,
+        "input_por_millon": 0.0,
+        "output_por_millon": 0.0
+      },
+      "ventana_contexto_max": 1048576
+    },
     "lyria-realtime-exp": {
       "capacidades": {
         "soporta_batch": null,
@@ -907,11 +927,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-15T15:00:19Z",
+    "fecha_obtencion": "2026-12-16T15:00:18Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "4e97ee08c25457c66d7215e053ca22183bdf20d9a04f8fbe11b226043cf3bb28"
+    "hash_sha256_contenido_original": "2551c3da2a994582ff0b81acd65f9eaeed47e7c0f239a1e134a08af25d2c3633"
   },
-  "total_modelos": 45
+  "total_modelos": 46
 }
