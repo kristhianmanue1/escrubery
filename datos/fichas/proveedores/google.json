@@ -152,7 +152,7 @@
         "soporta_tool_use": false,
         "soporta_vision": false
       },
-      "fecha_deprecacion": "2026-12-18",
+      "fecha_deprecacion": "2027-01-30",
       "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing",
       "max_output_tokens": 16384,
       "modelo_id": "gemini-2.5-pro-preview-tts",
@@ -404,6 +404,26 @@
       },
       "ventana_contexto_max": 1048576
     },
+    "gemini-4-helium-eap": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": true,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+      "max_output_tokens": 1048576,
+      "modelo_id": "gemini-4-helium-eap",
+      "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": 0.075,
+        "input_por_millon": 1.5,
+        "output_por_millon": 7.5
+      },
+      "ventana_contexto_max": 1048576
+    },
     "gemini-4-hydrogen": {
       "capacidades": {
         "soporta_batch": null,
@@ -563,6 +583,26 @@
         "output_por_millon": 1.05
       },
       "ventana_contexto_max": 8192
+    },
+    "gemini-helium": {
+      "capacidades": {
+        "soporta_batch": null,
+        "soporta_caching": true,
+        "soporta_computer_use": true,
+        "soporta_tool_use": true,
+        "soporta_vision": true
+      },
+      "fecha_deprecacion": null,
+      "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+      "max_output_tokens": 1048576,
+      "modelo_id": "gemini-helium",
+      "modo": "chat",
+      "precios": {
+        "cache_lectura_por_millon": 0.075,
+        "input_por_millon": 1.5,
+        "output_por_millon": 7.5
+      },
+      "ventana_contexto_max": 1048576
     },
     "gemini-omni-1.1-flash": {
       "capacidades": {
@@ -927,11 +967,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-17T15:00:19Z",
+    "fecha_obtencion": "2026-12-19T15:00:19Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "fb7f9893ee2017dc348ea95b316f0b148481d374e141aedb407bdeb0ebecba87"
+    "hash_sha256_contenido_original": "aaafd8593121a21337d30000ae8fbda7c9b260a169ba70f816798d5cc7849a54"
   },
-  "total_modelos": 46
+  "total_modelos": 48
 }
