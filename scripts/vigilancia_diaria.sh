@@ -174,49 +174,57 @@ process.exit(versionMayor(process.argv[1] ?? '', process.argv[2] ?? '') ? 0 : 1)
 " "$1" "$2"
 }
 
-# Construye la imagen del CLI con la version indicada (build-arg); falla con
-# nota y FALLOS+1 (resiliente: el resto de la corrida continúa).
-construir() {
-  local cli="$1" imagen="$2" version="$3"
-  case "$cli" in
-    codex-cli) local dockerfile=Dockerfile.codex ;;
-    *) local dockerfile="Dockerfile.$cli" ;;
-  esac
-  if ! "$DOCKER_BIN" build -q --build-arg "VERSION=$version" -t "$imagen" \
-    "$RAIZ/docker/sandbox" -f "$RAIZ/docker/sandbox/$dockerfile" >/dev/null; then
-    echo "FALLO construyendo $imagen (continuando con el resto)"
-    FALLOS=$((FALLOS + 1))
-    return 1
-  fi
-  return 0
-}
+# La construcción (construir) y la decisión de reconstruir (f3_decidir) viven
+# en scripts/lib/f3_rebuild.sh: misma función para la vigilancia y para la
+# reconstrucción manual. construir devuelve distinto de 0 si falla; FALLOS lo
+# incrementa este script (resiliente: el resto de la corrida continúa).
+# shellcheck source=lib/f3_rebuild.sh
+source "$RAIZ/scripts/lib/f3_rebuild.sh"
 
 F3_ESTADO="ok"
 if command -v "$DOCKER_BIN" >/dev/null 2>&1 && "$DOCKER_BIN" info >/dev/null 2>&1; then
-  # ¿La última release conocida (poller F2) es más nueva que la version del
-  # sandbox (cli_productos.version_actual)? Si sí, rebuild con --pull: sin
-  # esto la imagen cachea el npm install y el inventario queda congelado en
-  # la versión del primer build (HIGH adversarial r2; criterio §6.2).
+  # ¿Reconstruir? La decisión es pura (f3_decidir) y cubre cuatro casos:
+  # imagen ausente; receta cambiada (la imagen lleva la etiqueta
+  # io.escrubery.receta-sha256 = sha256 de su Dockerfile en el momento del
+  # build; si difiere del hash vigente, el Dockerfile cambió); sandbox
+  # ilegible (el binario no imprime versión: roto, y antes nunca se
+  # reconstruía); versión publicada (poller F2) semver-Mayor que la del
+  # sandbox — regla vigente, fail-closed vía version_es_mayor ("!=" admitía
+  # contaminación hacia abajo; incidente cline 2026-08-28).
   CLIS_F3=("${DIARIOS[@]}")
   [ "$HACER_SEMANAL" = "1" ] && CLIS_F3+=("${F3_SEMANALES[@]}")
   for cli in "${CLIS_F3[@]}"; do
     echo "-- F3 introspección: $cli"
     IMAGEN="escrubery-sandbox-$cli"
-    if ! "$DOCKER_BIN" image inspect "$IMAGEN" >/dev/null 2>&1; then
-      echo "   imagen $IMAGEN ausente: construyendo (@latest; si diverge, se autocorrige mañana)"
-      if ! construir "$cli" "$IMAGEN" "latest"; then continue; fi
-    else
-      # Version del binario del sandbox vs version_publicada (poller) en BD:
-      # rebuild solo si la publicada es semver-Mayor (la capa npm se invalida
-      # naturalmente porque cambia el comando; sin --no-cache, presupuesto ~0).
-      # "!=" admitía contaminación hacia abajo (incidente cline 2026-08-28).
+    V_SANDBOX=""; EXISTE="no"
+    if "$DOCKER_BIN" image inspect "$IMAGEN" >/dev/null 2>&1; then
+      EXISTE="si"
       V_SANDBOX=$("$DOCKER_BIN" run --rm "$IMAGEN" --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+[0-9.]*([-._][0-9A-Za-z.]+)?' | head -1)
-      V_BD=$(consultar_version "$cli")
-      if [ -z "$V_BD" ]; then
-        echo "   aviso: sin version_publicada en BD para $cli (¿query fallo?); sin rebuild"
-      elif [ -n "$V_SANDBOX" ] && version_es_mayor "$V_BD" "$V_SANDBOX"; then
-        echo "   versión publicada ($V_BD) > sandbox ($V_SANDBOX): rebuild @${V_BD}"
-        if ! construir "$cli" "$IMAGEN" "$V_BD"; then continue; fi
+    fi
+    # Versión publicada en BD = VERSION con la que se reconstruye; vacía ->
+    # @latest y sin comparación de versión (no se reconstruye hacia abajo).
+    V_BD=$(consultar_version "$cli")
+    if [ -z "$V_BD" ]; then
+      echo "   aviso: sin version_publicada en BD para $cli (¿query fallo?); sin comparación de versión"
+    fi
+    MAYOR="no"
+    if [ -n "$V_SANDBOX" ] && [ -n "$V_BD" ] && version_es_mayor "$V_BD" "$V_SANDBOX"; then
+      MAYOR="si"
+    fi
+    DECISION=$(f3_decidir "$EXISTE" "$(f3_etiqueta "$IMAGEN")" "$(f3_receta_sha "$cli")" "$V_SANDBOX" "$MAYOR")
+    case "$DECISION" in
+      ausente)  MOTIVO="imagen $IMAGEN ausente" ;;
+      receta)   MOTIVO="receta cambiada (etiqueta de la imagen ≠ sha256 del Dockerfile)" ;;
+      ilegible) MOTIVO="versión del sandbox ilegible (sandbox roto)" ;;
+      version)  MOTIVO="versión publicada ($V_BD) > sandbox ($V_SANDBOX)" ;;
+      ninguna)  MOTIVO="" ;;
+      *)        MOTIVO="decisión desconocida: '$DECISION'" ;;
+    esac
+    if [ "$DECISION" != "ninguna" ]; then
+      echo "   rebuild [$DECISION]: $MOTIVO -> @${V_BD:-latest}"
+      if ! construir "$cli" "$IMAGEN" "${V_BD:-latest}"; then
+        FALLOS=$((FALLOS + 1))
+        continue
       fi
     fi
     run_node src/f3/sandbox_introspeccion.ts "$cli"

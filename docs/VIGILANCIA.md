@@ -64,4 +64,46 @@ primera corrida instalada). Si node vive en otra ruta, ajustar la línea del PAT
 - `cli_productos.version_actual` = **versión publicada** por el maintainer (última release de GitHub; la escribe el poller).
 - `cli_comandos.version_confirmada` = versión del binario del sandbox que corroboró el comando (la escribe la introspección).
 - `cli_productos.fecha_ultima_version` = fecha de **observación** del sandbox (no fecha de publicación de la release).
-- Rebuild: solo cuando sandbox != publicada, con `--build-arg VERSION` (el npm install re-ejecuta solo cuando la versión cambia de verdad).
+- **Reconstrucción (tarjeta docker-refresh, 2026-12-20):** por CLI, la vigilancia
+  decide con `f3_decidir` (`scripts/lib/f3_rebuild.sh`, función pura) y reconstruye
+  en cuatro casos, en este orden de prioridad:
+  1. `ausente` — la imagen `escrubery-sandbox-<cli>` no existe.
+  2. `receta` — la imagen no lleva la etiqueta `io.escrubery.receta-sha256`, o
+     difiere del sha256 vigente de su `Dockerfile` (la receta cambió desde el
+     último build).
+  3. `ilegible` — el binario del sandbox no imprime versión con `--version`
+     (sandbox roto).
+  4. `version` — la versión publicada en BD es semver-Mayor que la del sandbox
+     (`version_es_mayor`, fail-closed: nunca hacia abajo; incidente cline
+     2026-08-28).
+  En los demás casos (`ninguna`) no se reconstruye. `construir` usa `--pull` y
+  etiqueta la imagen con el hash de la receta. La `VERSION` del build es la
+  publicada en BD, o `latest` si está vacía (entonces no hay comparación de
+  versión y el log lo avisa). Cada caso imprime
+  `rebuild [<caso>]: <motivo> -> @<VERSION>`; un build que falla suma a `FALLOS`
+  y ese día se omite la introspección de ese CLI. Límite conocido: sin
+  `--no-cache`, un caso `ilegible` con receta, base y `VERSION` sin cambios
+  reutiliza la capa cacheada de `npm install` (se cura cuando cambia alguna).
+- **Recetas sin `ARG VERSION` (su contenido no queda fijado):** `grep -L 'ARG VERSION'
+  docker/sandbox/Dockerfile.*` lista tres recetas. `Dockerfile.kimi-code` y
+  `Dockerfile.grok-cli-community` instalan por `npm install -g <paquete>` sin versión:
+  la última que publique npm en el momento del build. `Dockerfile.grok-build` usa el
+  instalador del proveedor (`curl -fsSL https://x.ai/build/install | bash`): descarga lo
+  que publique en el momento del build. En las tres el build-arg `VERSION` no se consume:
+  su contenido no queda fijado por la receta ni por la etiqueta
+  `io.escrubery.receta-sha256` (que sólo identifica al Dockerfile), y la línea
+  `rebuild [<caso>]: … -> @<VERSION>` no describe la versión del binario. Si además la
+  publicada en BD es mayor que la que instala la fuente, el caso `version` reconstruye en
+  cada corrida hasta que la fuente la publique. Hoy sólo `kimi-code` está entre los CLIs
+  de la vigilancia (diarios y semanales); las dos de grok no se construyen ni ejecutan
+  (tarjeta docker-refresh). Fijar estas recetas va en otro ticket.
+- **Reconstrucción manual** con la misma función que usa la vigilancia:
+  `bash scripts/lib/f3_rebuild.sh construir <cli> [VERSION]` (`VERSION` por
+  defecto `latest`; `codex-cli` usa `Dockerfile.codex`). Sale 0 si construye y
+  distinto de 0 si falla. Para ver la receta con la que se construyó una imagen:
+  `docker image inspect --format '{{index .Config.Labels "io.escrubery.receta-sha256"}}' escrubery-sandbox-<cli>`
+  (comparar con `shasum -a 256 docker/sandbox/Dockerfile.<cli>`).
+- **Prueba del mecanismo:** `bash scripts/tests/test_f3_rebuild.sh` (stub de
+  docker; no toca el Docker real ni la BD).
+- La capa de `npm install` sólo se re-ejecuta cuando cambia la receta, la base
+  (`--pull`) o `VERSION`.

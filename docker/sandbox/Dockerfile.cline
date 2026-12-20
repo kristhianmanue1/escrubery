@@ -1,6 +1,11 @@
-FROM node:22-slim
+FROM node:24-slim
 # VERSION = ultima release detectada por el poller (rebuild solo cuando cambia).
 # Base debian-slim (glibc): el binario nativo de cline (bun-compiled) no corre en alpine/musl.
+# ca-certificates explicito: la base slim no trae /etc/ssl/certs y el binario
+# avisaba "Cannot open directory /etc/ssl/certs to load OpenSSL certificates".
 ARG VERSION=latest
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 RUN npm install -g cline@${VERSION} --no-audit --no-fund --omit=dev
 ENTRYPOINT ["cline"]

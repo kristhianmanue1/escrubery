@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:24-alpine
 # VERSION = ultima release detectada por el poller (rebuild solo cuando cambia)
 ARG VERSION=latest
 RUN npm install -g opencode-ai@${VERSION} --no-audit --no-fund --omit=dev
