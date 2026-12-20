@@ -4,16 +4,28 @@
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18
     container_name: escrubery-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-escrubery}
       POSTGRES_USER: ${POSTGRES_USER:-escrubery}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD (ver .env)}
     ports:
-      - "5432:5432"
+      # 5433 en el host por defecto porque el PostgreSQL local (p. ej. Homebrew)
+      # suele escuchar en 5432. Si ese servidor escucha en 127.0.0.1 y [::1], el
+      # contenedor puede publicar en 5432 sin error, pero una conexión a
+      # localhost:5432 o 127.0.0.1:5432 sigue llegando al servidor local y no al
+      # contenedor: una DATABASE_URL con ese puerto apuntaría al servidor
+      # equivocado. Se cambia con POSTGRES_PORT, siempre a un puerto libre que
+      # no use el servidor local, y se ajusta el puerto de DATABASE_URL en
+      # consecuencia (p. ej. POSTGRES_PORT=5434 docker compose up -d).
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
-      - escrubery_pgdata:/var/lib/postgresql/data
+      # Montado en /var/lib/postgresql y no en /var/lib/postgresql/data: las
+      # imágenes 18+ guardan los datos en subdirectorios por versión mayor y
+      # rechazan arrancar con el montaje viejo. Un volumen con datos de la
+      # versión 16 no sirve tal cual: requiere pg_upgrade.
+      - escrubery_pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-escrubery} -d ${POSTGRES_DB:-escrubery}"]
       interval: 5s

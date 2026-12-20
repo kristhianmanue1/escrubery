@@ -1,7 +1,14 @@
 # Plan: refresco de infraestructura Docker (gate, sandboxes, versiones)
 
 **Fecha:** 2026-12-20 · **Clase:** Architectural (plan multi-tarea; T1 y T2 cambian dependencias: imágenes base)
-**Estado:** APROBADO por el Operador (por conducto del supervisor, 2026-12-20 05:06: «si autorizado las tres») y EN EJECUCIÓN. T0 ejecutado y verificado; T1 y T2 en curso.
+**Estado:** APROBADO por el Operador (por conducto del supervisor, 2026-12-20 05:06: «si autorizado las tres») y EJECUTADO: T0, T1 y T2 con `proceed` de su revisor independiente; dossiers `ESC-LOTE-20261220-01` a `03` PROPUESTOS; sin push ni merge.
+
+## Notas al cierre (2026-12-20)
+
+- **Antes del primer ciclo de las 09:00 tras el merge:** comprobar con `f3_decidir` que los seis sandboxes dan `ninguna`. No ejecutar el script nuevo desde un árbol cuyos Dockerfiles no sean los que construyeron las imágenes.
+- **Sin verificar:** `ci.yml` en la nube (sin presupuesto de Actions); `grok-build` y `grok-cli-community` (sólo cambiaron de base).
+- **Para quien tenga un volumen de la versión 16:** requiere `pg_upgrade`; `container_name` es fijo (preexistente).
+- **Candidatos que salieron de las rondas, sin ticket ni decreto:** fijar por versión las recetas sin `ARG VERSION` (`kimi-code`, `grok-cli-community`, `grok-build`); el caso «ilegible» con la capa cacheada; leer la versión del sandbox con `--network none`; el fallo intermitente de `backend/src/http/auth.spec.ts` (`Received: 404`).
 **Origen:** orden directa del Operador al orquestador (pane w8G:p1): «analiza tu proyecto, creo debes actualizar lo que tenemos en docker». El diagnóstico con evidencia vive en las tarjetas.
 **DoD:** este plan es la fuente única de criterios; cada tarjeta referencia los que cubre (ADR-0001, «Fuente única de DoD»).
 
