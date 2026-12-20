@@ -42,7 +42,10 @@ export function extraerLeaderboards(html: string): {
       'bloque #leaderboard-data no encontrado (¿estructura del sitio cambió? — fail-closed)',
     );
   }
-  return JSON.parse(m[1]) as { name: string; results: Record<string, unknown>[] }[];
+  return JSON.parse(m[1]) as {
+    name: string;
+    results: Record<string, unknown>[];
+  }[];
 }
 
 async function obtenerHtml(): Promise<string> {
@@ -50,7 +53,9 @@ async function obtenerHtml(): Promise<string> {
   for (let intento = 0; intento <= REINTENTOS; intento += 1) {
     try {
       const r = await fetch(URL_SITIO, {
-        headers: { 'user-agent': 'escrubery-benchmarks/0.1 (vigilancia diaria)' },
+        headers: {
+          'user-agent': 'escrubery-benchmarks/0.1 (vigilancia diaria)',
+        },
         signal: AbortSignal.timeout(30000),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status} en ${URL_SITIO}`);
@@ -167,16 +172,14 @@ export async function aplicarCapturaSwebench(
       incompatibilidades_json: JSON.stringify(INCOMPATIBILIDADES_SWEBENCH),
     })
     .onConflict((oc) =>
-      oc
-        .columns(['fuente_id', 'slug', 'version_metodologia'])
-        .doUpdateSet({
-          objetivo: DEFINICION_SWEBENCH.objetivo,
-          capacidad_evaluada: DEFINICION_SWEBENCH.capacidad_evaluada,
-          metrica_principal: DEFINICION_SWEBENCH.metrica,
-          unidad: DEFINICION_SWEBENCH.unidad,
-          metodologia_url: FUENTE_SWEBENCH.metodologia_url,
-          incompatibilidades_json: JSON.stringify(INCOMPATIBILIDADES_SWEBENCH),
-        }),
+      oc.columns(['fuente_id', 'slug', 'version_metodologia']).doUpdateSet({
+        objetivo: DEFINICION_SWEBENCH.objetivo,
+        capacidad_evaluada: DEFINICION_SWEBENCH.capacidad_evaluada,
+        metrica_principal: DEFINICION_SWEBENCH.metrica,
+        unidad: DEFINICION_SWEBENCH.unidad,
+        metodologia_url: FUENTE_SWEBENCH.metodologia_url,
+        incompatibilidades_json: JSON.stringify(INCOMPATIBILIDADES_SWEBENCH),
+      }),
     )
     .execute();
   const def = await db
@@ -325,7 +328,10 @@ async function main(): Promise<void> {
     const ahora = new Date();
     const ts = ahora.toISOString().replace(/[:.]/g, '-');
     const hash = createHash('sha256').update(html, 'utf8').digest('hex');
-    const ruta = join(dirCapturas, `swebench-${LEADERBOARD.toLowerCase()}-${ts}.html`);
+    const ruta = join(
+      dirCapturas,
+      `swebench-${LEADERBOARD.toLowerCase()}-${ts}.html`,
+    );
     await writeFile(ruta, html, 'utf8');
     const filas = objetivo.results.map((r) => normalizarFilaSwebench(r));
     const r = await aplicarCapturaSwebench(

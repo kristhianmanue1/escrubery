@@ -3,10 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { crearKysely } from '../db/kysely';
 import type { FilaLmarena } from './dominio';
-import {
-  CAMPO_METRICA_POR_CONFIG,
-  normalizarFila,
-} from './dominio';
+import { CAMPO_METRICA_POR_CONFIG, normalizarFila } from './dominio';
 import { aplicarCapturaLmarena } from './ingesta';
 
 // Adaptador Arena (ex LMArena) — canal: datasets-server de HuggingFace (JSON
@@ -120,9 +117,7 @@ async function filasDeConfig(
         `config ${config}: respaldo /rows descargó ${crudas.length} de ${totalDeclarado} filas del split (tope ${MAX_PAGINAS * PAGINA}) — captura incompleta, NO se ingesta (fail-closed)`,
       );
     }
-    const overallCrudas = crudas.filter(
-      (r) => r.category === 'overall',
-    );
+    const overallCrudas = crudas.filter((r) => r.category === 'overall');
     crudas.length = 0;
     crudas.push(...overallCrudas);
     // el check externo compara contra el subconjunto overall; re-anclar el

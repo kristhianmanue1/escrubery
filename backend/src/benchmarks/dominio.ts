@@ -29,10 +29,23 @@ export interface FilaLmarena {
  * difieren: agent usa score/score_ci_*, el resto rating/rating_*). Normalizar
  * no es inferir: es el mapeo documentado de la propia fuente. El campo
  * original queda en condiciones (campo_original_metrica). */
-export const CAMPO_METRICA_POR_CONFIG: Record<string, { valor: string; inferior: string; superior: string; votos: string }> = {
-  agent: { valor: 'score', inferior: 'score_ci_lower', superior: 'score_ci_upper', votos: 'observation_count' },
+export const CAMPO_METRICA_POR_CONFIG: Record<
+  string,
+  { valor: string; inferior: string; superior: string; votos: string }
+> = {
+  agent: {
+    valor: 'score',
+    inferior: 'score_ci_lower',
+    superior: 'score_ci_upper',
+    votos: 'observation_count',
+  },
 };
-const CAMPO_DEFAULT = { valor: 'rating', inferior: 'rating_lower', superior: 'rating_upper', votos: 'vote_count' };
+const CAMPO_DEFAULT = {
+  valor: 'rating',
+  inferior: 'rating_lower',
+  superior: 'rating_upper',
+  votos: 'vote_count',
+};
 
 type FilaCruda = Record<string, unknown>;
 
@@ -206,9 +219,11 @@ export const FUENTE_SWEBENCH = {
   slug: 'swebench',
   nombre: 'SWE-bench Official Leaderboards',
   organizacion: 'SWE-bench Team (Princeton)',
-  canal_url: 'https://www.swebench.com/ (JSON embebido #leaderboard-data en HTML estático)',
+  canal_url:
+    'https://www.swebench.com/ (JSON embebido #leaderboard-data en HTML estático)',
   canal_tipo: 'html_json_embebido',
-  licencia: 'repo del equipo MIT (github.com/SWE-bench/SWE-bench); sitio sin ToS propio',
+  licencia:
+    'repo del equipo MIT (github.com/SWE-bench/SWE-bench); sitio sin ToS propio',
   metodologia_url: 'https://www.swebench.com/',
   ventana_dias: 3,
   notas:
@@ -245,10 +260,8 @@ export function designacionSwebench(f: {
 export function normalizarFilaSwebench(
   row: Record<string, unknown>,
 ): FilaSwebench {
-  const num = (v: unknown): number | null =>
-    typeof v === 'number' ? v : null;
-  const str = (v: unknown): string | null =>
-    typeof v === 'string' ? v : null;
+  const num = (v: unknown): number | null => (typeof v === 'number' ? v : null);
+  const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
   return {
     agent: str(row.agent) ?? '',
     agent_org: str(row.agent_org),

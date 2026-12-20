@@ -19,7 +19,12 @@ import {
   consultarResultados,
   listarBenchmarks,
 } from './consultas';
-import { grupoComparabilidad, hashObservacion, normalizarFila, DEFINICIONES_LMARENA } from './dominio';
+import {
+  grupoComparabilidad,
+  hashObservacion,
+  normalizarFila,
+  DEFINICIONES_LMARENA,
+} from './dominio';
 
 // Specs del módulo benchmarks (Plan_Benchmarks_v0, 2026-10-29) — criterios
 // verificables del encargo §13. BD de test aislada `escrubery_test`
@@ -329,7 +334,7 @@ skip('módulo benchmarks', () => {
     expect(await consultarBenchmark(db, 'no-existe')).toBeNull();
   });
 
-  it('adversarial r1/incidente real: la config agent mapea score→rating (card del dataset), sin inferir', async () => {
+  it('adversarial r1/incidente real: la config agent mapea score→rating (card del dataset), sin inferir', () => {
     const canon = normalizarFila('agent', {
       model_name: 'GLM-5.3 (Max)',
       organization: 'zai',
@@ -355,8 +360,13 @@ skip('módulo benchmarks', () => {
     expect(defAgent?.unidad).not.toContain('0_1');
     // y el rating clásico sigue igual para text/webdev
     const clasico = normalizarFila('webdev', {
-      model_name: 'X', rating: 1500, rating_lower: 1490, rating_upper: 1510,
-      vote_count: 42, category: 'overall', leaderboard_publish_date: '2026-10-28',
+      model_name: 'X',
+      rating: 1500,
+      rating_lower: 1490,
+      rating_upper: 1510,
+      vote_count: 42,
+      category: 'overall',
+      leaderboard_publish_date: '2026-10-28',
     });
     expect(clasico.rating).toBe(1500);
     expect(clasico.vote_count).toBe(42);

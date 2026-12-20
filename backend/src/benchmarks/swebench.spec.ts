@@ -1,6 +1,17 @@
-import { afterEach, afterAll, beforeEach, describe, expect, it } from '@jest/globals';
+import {
+  afterEach,
+  afterAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from '@jest/globals';
 import type { Kysely } from 'kysely';
-import { SKIP_DB, cerrarDbTest, getDbTest } from '../evidentia/fixtures/test_db';
+import {
+  SKIP_DB,
+  cerrarDbTest,
+  getDbTest,
+} from '../evidentia/fixtures/test_db';
 import type { Database } from '../db/schema';
 import {
   aplicarCapturaSwebench,
@@ -82,7 +93,10 @@ skip('adaptador SWE-bench Verified', () => {
     expect(r1.nuevas).toBe(1);
     expect(r2.nuevas).toBe(0);
     expect(r2.duplicadas).toBe(1);
-    const n = await db.selectFrom('benchmark_observaciones').select('id').execute();
+    const n = await db
+      .selectFrom('benchmark_observaciones')
+      .select('id')
+      .execute();
     expect(n.length).toBe(1);
   });
 
@@ -122,12 +136,19 @@ skip('adaptador SWE-bench Verified', () => {
       tipo: 'sistema_compuesto',
       agente: 'mini-SWE-agent',
       modelo_designado: 'GLM 5',
-      vinculacion_canonica: { resuelto: true, proveedor: 'zhipu', modelo_id: 'glm-5' },
+      vinculacion_canonica: {
+        resuelto: true,
+        proveedor: 'zhipu',
+        modelo_id: 'glm-5',
+      },
     });
     expect(r?.resultados[0]?.subject.designacion_original).toBe(
       designacionSwebench({ agent: 'mini-SWE-agent', model_display: 'GLM 5' }),
     );
-    await db.deleteFrom('identidad_alias').where('issuer_id', '=', 'GLM 5').execute();
+    await db
+      .deleteFrom('identidad_alias')
+      .where('issuer_id', '=', 'GLM 5')
+      .execute();
   });
 
   it('warning del equipo se conserva VERBATIM como limitación declarada', async () => {
@@ -137,7 +158,9 @@ skip('adaptador SWE-bench Verified', () => {
       .selectFrom('benchmark_observaciones')
       .select('condiciones_json')
       .executeTakeFirstOrThrow();
-    expect((o.condiciones_json as { warning_equipo: string }).warning_equipo).toBe(w);
+    expect(
+      (o.condiciones_json as { warning_equipo: string }).warning_equipo,
+    ).toBe(w);
   });
 
   it('filas parciales sin agente/modelo se saltan declaradas; valor en porcentaje intacto', async () => {
@@ -163,7 +186,10 @@ skip('adaptador SWE-bench Verified', () => {
         run({ resolved: null, folder: 'b' }),
       ]),
     ).rejects.toThrow(/fail-closed/);
-    const n = await db.selectFrom('benchmark_observaciones').select('id').execute();
+    const n = await db
+      .selectFrom('benchmark_observaciones')
+      .select('id')
+      .execute();
     expect(n.length).toBe(0); // nada ingerido
   });
 
