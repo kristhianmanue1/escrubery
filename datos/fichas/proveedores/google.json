@@ -404,26 +404,6 @@
       },
       "ventana_contexto_max": 1048576
     },
-    "gemini-4-helium-eap": {
-      "capacidades": {
-        "soporta_batch": null,
-        "soporta_caching": true,
-        "soporta_computer_use": true,
-        "soporta_tool_use": true,
-        "soporta_vision": true
-      },
-      "fecha_deprecacion": null,
-      "fuente_precio": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
-      "max_output_tokens": 1048576,
-      "modelo_id": "gemini-4-helium-eap",
-      "modo": "chat",
-      "precios": {
-        "cache_lectura_por_millon": 0.075,
-        "input_por_millon": 1.5,
-        "output_por_millon": 7.5
-      },
-      "ventana_contexto_max": 1048576
-    },
     "gemini-4-hydrogen": {
       "capacidades": {
         "soporta_batch": null,
@@ -967,11 +947,11 @@
   },
   "procedencia": {
     "estado_verificacion": "confirmado_por_docs_oficial",
-    "fecha_obtencion": "2026-12-21T15:00:15Z",
+    "fecha_obtencion": "2026-12-22T15:06:33Z",
     "firma_ed25519": null,
     "fuente_tipo": "litellm_json",
     "fuente_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "hash_sha256_contenido_original": "5d86066fe8c8a2c654eedc90fd972287ead905affaf86f7abc6834c4a0e04985"
+    "hash_sha256_contenido_original": "c16554ad3b03eee19b5e1e568947db30a28d8863d4a78c80c26e81e683e97a08"
   },
-  "total_modelos": 48
+  "total_modelos": 47
 }
