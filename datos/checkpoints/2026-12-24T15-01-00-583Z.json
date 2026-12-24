@@ -1,0 +1,11 @@
+{
+  "payload": {
+    "tip_hash": "d2e9eebc4d70d28a7bec4c58e511a3ec483ec06823d769beb41a9d7741bd958e",
+    "merkle_root": "1b7386510ded910a16713666d5f549269b36b251fa8561f306f6d3534ccc698b",
+    "eventos_hasta": 4033,
+    "creado_en": "2026-12-24T15:01:00.583Z"
+  },
+  "sig": "ed25519:56fyI90okXZqgG0uiHI2BnygKkKcmYWbquMUKAOnPUJevUg4JGD79chJiY6fZ/U9wB80dHq3ovTiDMsVARllAQ==",
+  "key_id": "escrubery-evidentia-001",
+  "alg": "ed25519"
+}
